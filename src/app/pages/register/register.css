@@ -1,0 +1,24 @@
+/* Bordes dinámicos */
+input.ng-valid.ng-touched {
+  border-color: #198754 !important; /* Verde */
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #dc3545 !important; /* Rojo */
+}
+
+/* Sombra y forma general */
+form {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+h2 {
+  color: #0d6efd;
+}
+
+/* Animaciones opcionales (si usas animate.css) */
+.animate__animated {
+  animation-duration: 0.4s;
+  animation-fill-mode: both;
+}

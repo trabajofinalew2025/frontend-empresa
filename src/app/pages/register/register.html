@@ -1,0 +1,79 @@
+<div class="container py-5">
+  <h2 class="text-center mb-4 fw-bold">Registro de Usuario</h2>
+
+  <!-- Formulario -->
+  <form [formGroup]="form" (ngSubmit)="registrar()" novalidate
+        class="bg-white p-4 shadow-sm rounded-3 border">
+
+    <!-- Nombre -->
+    <div class="mb-3 position-relative">
+      <label for="nombre" class="form-label fw-semibold">Nombre completo</label>
+      <input type="text"
+             id="nombre"
+             class="form-control"
+             placeholder="Ej: Miguel Oscco"
+             formControlName="nombre"
+             data-bs-toggle="tooltip"
+             data-bs-placement="right"
+             title="El nombre debe tener al menos 3 caracteres"
+             (focus)="activarTooltip($event)"
+             (blur)="cerrarTooltip($event)">
+    </div>
+
+    <!-- Correo -->
+    <div class="mb-3 position-relative">
+      <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
+      <input type="email"
+             id="correo"
+             class="form-control"
+             placeholder="ejemplo@correo.com"
+             formControlName="correo"
+             data-bs-toggle="tooltip"
+             data-bs-placement="right"
+             title="Ingresa un correo válido"
+             (focus)="activarTooltip($event)"
+             (blur)="cerrarTooltip($event)">
+    </div>
+
+    <!-- Contraseña -->
+    <div class="mb-3 position-relative">
+      <label for="password" class="form-label fw-semibold">Contraseña</label>
+      <input type="password"
+             id="password"
+             class="form-control"
+             placeholder="Mínimo 6 caracteres"
+             formControlName="password"
+             data-bs-toggle="tooltip"
+             data-bs-placement="right"
+             title="La contraseña debe tener al menos 6 caracteres"
+             (focus)="activarTooltip($event)"
+             (blur)="cerrarTooltip($event)">
+    </div>
+
+    <!-- Checkbox -->
+    <div class="form-check mb-3">
+      <input type="checkbox"
+             id="terminos"
+             class="form-check-input"
+             formControlName="aceptarTerminos">
+      <label class="form-check-label" for="terminos">
+        Acepto los términos y condiciones
+      </label>
+    </div>
+
+    <!-- Botón -->
+    <button type="submit"
+            class="btn btn-primary w-100 fw-semibold mt-2">
+      Registrar
+    </button>
+  </form>
+
+  <!-- Mensajes de éxito / error -->
+  <div *ngIf="mensajeExito" class="alert alert-success text-center mt-4 animate__animated animate__fadeIn">
+    {{ mensajeExito }}
+  </div>
+
+  <div *ngIf="mensajeError" class="alert alert-warning text-center mt-4 animate__animated animate__fadeIn">
+    {{ mensajeError }}
+  </div>
+</div>

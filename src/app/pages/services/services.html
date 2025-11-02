@@ -1,0 +1,14 @@
+<div class="container py-5">
+  <h2 class="text-center mb-4 fw-bold">Nuestros Servicios2</h2>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let s of [1,2,3,4]">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Servicio {{ s }}</h5>
+          <p class="card-text">Descripción breve del servicio {{ s }} que ofrece la empresa.</p>
+          <a href="#" class="btn btn-outline-primary">Ver más</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
